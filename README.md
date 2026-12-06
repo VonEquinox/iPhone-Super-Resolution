@@ -18,10 +18,18 @@
 - **端侧性能仍待测。** iPhone 上 15 秒内合成是设计目标。历史文档里的内存和时延估计保留为估计，公开记录中的 Mac 时间来自对应的研究后端。
 - **[发布包已独立验证](records/release-validation/README.md)。** 从 ZIP 解包后，Metal 和 CPU 各跑通内置的七帧合成样例。相机线性 RGB 对各自夹具的最大绝对误差分别为 `1.031×10⁻³` 和 `2.384×10⁻⁷`。另用七张合成 Bayer DNG 跑通了解码、配准、融合、浮点输出与 JPEG。184 个 App FP16 张量均与同一 FP32 EMA 转换后的值逐位一致。
 
+## 实拍对比图
+
+左上是 N7 V5，右上是 K7 Stormer，左下是 Lucky Image，右下是在同一张 Lucky Image 上做降噪和锐化。两张局部可点开看原像素。[完整图库](comparisons/README.md)包含四景全图、23 个固定局部、选帧与后处理细节。
+
+| 夜景暗窗 | 日景百叶窗 |
+|---|---|
+| [![夜景暗窗四方法对比](comparisons/night/dark-window.png)](comparisons/night/dark-window.png) | [![日景百叶窗四方法对比](comparisons/scene-2/roi-01.png)](comparisons/scene-2/roi-01.png) |
+
 ## 设计沿革和证据
 
 - [架构](docs/research/architecture.md) · [训练方法](docs/research/training.md) · [评估方法](docs/research/evaluation.md) · [目标和验收](docs/research/requirements.md) · [算力估算](docs/research/compute.md)
 - [早期诊断](docs/research/diagnosis-and-remediation.md) · [V4 完整诊断](docs/research/v4-diagnosis-and-remediation.md) · [V5 设计与问题清单](docs/research/v5-diagnosis-and-remediation.md)
 - [V3 指标](records/v3/metrics.json) · [V4-full 指标](records/v4full/metrics.json) · [V5 指标](records/v5/metrics.json) · [App 接入记录](docs/app/f5.md)
 
-历史文档保留当时的计划、取舍、失败和测量，部分路径指向原研究工作区或早期临时产物。公开仓库没有那套工作区原样重现训练所需的数据集、超算缓存和历史临时文件。公开的实拍证据为数值记录。示例图像均为合成输入，实拍 RAW、成片及第三方相机色彩资产未随项目发布。来源和权利见 [NOTICE.md](NOTICE.md)。
+历史文档保留当时的计划、取舍、失败和测量，部分路径指向原研究工作区或早期临时产物。公开仓库没有那套工作区原样重现训练所需的数据集、超算缓存和历史临时文件。目前公开的实拍证据包括四方法对照板、数值与运行记录。推理 ZIP 的输入样例为合成数据。源实拍 RAW、完整分辨率成片及第三方相机色彩资产未随项目发布。来源和权利见 [NOTICE.md](NOTICE.md)。
