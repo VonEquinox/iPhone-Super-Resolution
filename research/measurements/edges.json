@@ -1,0 +1,710 @@
+{
+  "schema": "n7-fixed-slanted-edges-v1",
+  "frozen": true,
+  "reason": "在首个 N7 候选之前，仅用三个冻结基线固定 Q3 的自然直边。",
+  "iteration_value": "未来候选与 K7 使用完全相同的场景、采样位置、极性和统计判据。",
+  "consumers": [
+    "measurements/edge_response.py",
+    "n7/tests/test_edge_response.py"
+  ],
+  "protocol_sha256": "aacce6353d42744573807826bdf8e766ec3e20a692eb482e885cb4f404e6e89e",
+  "selection_script_sha256": "5dd0e5438fbf8591976d7af38a97636fa3d85b9efaeef40b6c729dccd2c1bcdf",
+  "coordinates": {
+    "dimensions": [
+      5656,
+      4242
+    ],
+    "axes": "左上原点，x 向右、y 向下，整数为像素中心，不按 EXIF 旋转",
+    "polarity": "+1 表示端点方向 (-ty,tx) 一侧较亮，-1 反之"
+  },
+  "measurement": {
+    "domain": "共同显示 0 EV 的编码亮度 Y'，白位为 1；Y'=.2126R'+.7152G'+.0722B'",
+    "reason": "日景只有三方全幅 PNG；采用显示域使四景同口径，测可见边缘而非线性光 MTF。夜景 TIFF 经冻结显示，保留未取整值。",
+    "night_precision": "默认 Float32 TIFF 经共同显示、未取整；任何夜景候选为 PNG 或指定 --night-png 时，夜景所有方法统一 round-to-even 至8bit并声明，避免混合精度",
+    "day_precision": "保留的 8bit full.png；候选同样使用 full.png",
+    "minimum_length_px": 40,
+    "forbidden_folded_angles_deg": [
+      0.0,
+      14.0,
+      26.6,
+      45.0
+    ],
+    "angle_margin_deg": 1.5,
+    "bright_limit": 0.85,
+    "bright_check": "拟合亮平台最大值与亮侧 Y'/RGB 的第99百分位均低于 .85",
+    "plane_distance_px": [
+      8.0,
+      12.0
+    ],
+    "normalisation": "(Y'-暗侧平面)/(亮侧平面-暗侧平面)",
+    "curve": "沿边方向上的二次多项式；原像素投影到曲线最近点，不重采样 ESF",
+    "bin_px": 0.25,
+    "bin_statistic": "每箱亮度中位数及实际距离中位数；没有额外 ESF 平滑",
+    "esf_distance_px": [
+      -8.0,
+      8.0
+    ],
+    "sections": 4,
+    "dispersion": "四段的样本标准差，ddof=1",
+    "maximum_width_px": 8.0,
+    "width_support": "任何一段的10–90宽度超过8px即无效：固定侧带不能可靠独立估计更宽过渡的平台。无效候选逐边不通过，不报告被低估的宽度。",
+    "overshoot": "max(亮侧超过1, 暗侧低于0, 0)，除以当地阶跃幅度；报告百分比",
+    "strict_pass": "每条边的四段平均宽度与平均过冲都不大于 K7；缺失/无效边不通过，四景不全不得称 Q3 通过",
+    "significance": "分别取 max(0.25px 或 1个过冲百分点, 双方量化传播下限, 3.1824463*四段配对差的样本SD/2)；绝对差大于该值才标显著方向。空间相关使其不是校准置信区间，未显著不等于通过。",
+    "quantisation_floor": "PNG取每段一个码值除以当地阶跃作为过冲下限；宽度下限将该误差除以10%和90%处的ESF斜率后相加，再取四段均值。斜率取交点±0.5px差分，最小0.001/px。这是保守的工程误差传播，不是额外平滑或去噪。"
+  },
+  "selection": {
+    "inputs": "仅三基线，没有候选输入",
+    "detector": "三方显示亮度均值，0.7px 高斯后在原尺寸和1/2尺寸运行 OpenCV LSD_REFINE_STD；1/2图仅用于提议直边，测量始终用原像素；固定确定性顺序",
+    "versions": {
+      "numpy": "2.5.5",
+      "opencv": "5.0.0"
+    },
+    "minimum_detected_length_px": 48.0,
+    "end_trim_px": 4,
+    "maximum_window_length_px": 192,
+    "minimum_step": 0.04,
+    "max_side_rms_over_step": 0.08,
+    "max_baseline_position_spread_px": 1.5,
+    "max_localisation_p90_px": 0.45,
+    "diversity": "位置、方向和对比度的贪心最远点；中心间距至少180px，同一检测线只选一个窗口，另排除相差小于2度且相互法向距离都小于8px的共线重复；不按宽度或过冲排名",
+    "quotas": {
+      "night": 7,
+      "scene-1": 3,
+      "scene-2": 3,
+      "scene-3": 3
+    },
+    "statistics": {
+      "night": {
+        "detected_lines": 22822,
+        "rejected_lines": {
+          "angle": 2267,
+          "length": 18057
+        },
+        "tested_windows": 2724,
+        "rejected_windows": {
+          "angle": 95,
+          "boundary": 28,
+          "bright": 299,
+          "contrast": 1841,
+          "curvature": 4,
+          "flatness": 46,
+          "localisation": 174,
+          "phase_coverage": 25,
+          "straightness": 174,
+          "transition": 4,
+          "transition_support": 6
+        },
+        "eligible_windows": 28,
+        "selected": 7,
+        "eligible_not_selected_for_diversity": 21
+      },
+      "scene-1": {
+        "detected_lines": 27827,
+        "rejected_lines": {
+          "angle": 4437,
+          "length": 22480
+        },
+        "tested_windows": 952,
+        "rejected_windows": {
+          "angle": 46,
+          "boundary": 21,
+          "bright": 98,
+          "contrast": 694,
+          "curvature": 3,
+          "flatness": 4,
+          "localisation": 52,
+          "phase_coverage": 6,
+          "straightness": 20
+        },
+        "eligible_windows": 8,
+        "selected": 3,
+        "eligible_not_selected_for_diversity": 5
+      },
+      "scene-2": {
+        "detected_lines": 30243,
+        "rejected_lines": {
+          "angle": 1109,
+          "length": 26211
+        },
+        "tested_windows": 3293,
+        "rejected_windows": {
+          "angle": 82,
+          "boundary": 54,
+          "bright": 222,
+          "contrast": 2325,
+          "curvature": 4,
+          "flatness": 107,
+          "localisation": 234,
+          "phase_coverage": 58,
+          "straightness": 76,
+          "transition": 7,
+          "transition_support": 23
+        },
+        "eligible_windows": 101,
+        "selected": 3,
+        "eligible_not_selected_for_diversity": 98
+      },
+      "scene-3": {
+        "detected_lines": 15843,
+        "rejected_lines": {
+          "angle": 346,
+          "length": 14407
+        },
+        "tested_windows": 1190,
+        "rejected_windows": {
+          "angle": 28,
+          "boundary": 35,
+          "bright": 35,
+          "contrast": 822,
+          "curvature": 15,
+          "flatness": 39,
+          "localisation": 59,
+          "phase_coverage": 15,
+          "straightness": 109,
+          "transition_support": 14
+        },
+        "eligible_windows": 19,
+        "selected": 3,
+        "eligible_not_selected_for_diversity": 16
+      }
+    },
+    "manual_review": "裁图已生成，供 Claude 目视复核；脚本不会宣称人工验收通过"
+  },
+  "sources": {
+    "night": {
+      "V13": {
+        "path": "research/evidence/f5-raw-fusion/night-1over17-fiveway-r1/results/v13/linear.tiff",
+        "bytes": 287929408,
+        "sha256": "ca5a177610abadaea2f39b1da262187eb65e38ebed9a771a138b8eab42d62c59"
+      },
+      "Shadow-r15": {
+        "path": "research/evidence/f5-raw-fusion/night-1over17-fiveway-r1/results/r15/linear.tiff",
+        "bytes": 287929408,
+        "sha256": "f4cfc47b5e55180930b33701c0a2b49f1696b98d5f438ce9a839d7ce3683ab92"
+      },
+      "K7": {
+        "path": "research/evidence/f5-raw-fusion/night-1over17-fiveway-r1/results/k7/linear.tiff",
+        "bytes": 287929408,
+        "sha256": "917c53f686192652f8892b91d468c860b5ce9bd9d0227c660b324ed77bd4a871"
+      }
+    },
+    "scene-1": {
+      "V13": {
+        "path": "models/v13/results/scene-1/full.png",
+        "bytes": 23810969,
+        "sha256": "4e83cf863fa3080ea779b91475d412ab499eeaf11791b389e18e6252694c666f"
+      },
+      "Shadow-r15": {
+        "path": "models/shadow-r15/results/scene-1/full.png",
+        "bytes": 23719963,
+        "sha256": "515b8b8dae57901748c7dbaf9850ad6fc7bb0a070f62b357ce5db1168d553b82"
+      },
+      "K7": {
+        "path": "references/k7/scene-1/full.png",
+        "bytes": 21302303,
+        "sha256": "88d0d4acb6e102bc18ed85a41e071cc289e1b585b55a6ed5dbd1c3907d421faa"
+      }
+    },
+    "scene-2": {
+      "V13": {
+        "path": "models/v13/results/scene-2/full.png",
+        "bytes": 25527444,
+        "sha256": "94b0432dcf5b323b0c1b46952fdaf8d8ef8e2d292e1e8dc2ac9a2af536815c7b"
+      },
+      "Shadow-r15": {
+        "path": "models/shadow-r15/results/scene-2/full.png",
+        "bytes": 25721358,
+        "sha256": "420544a14a5be8b93a3b8c16945c8067957ca998f14fc4d96b044edba044754b"
+      },
+      "K7": {
+        "path": "references/k7/scene-2/full.png",
+        "bytes": 23901851,
+        "sha256": "e3864725e26f9bc398e2fac3ab4b3282c953af248e25e836eef1731bad672ef8"
+      }
+    },
+    "scene-3": {
+      "V13": {
+        "path": "models/v13/results/scene-3/full.png",
+        "bytes": 19080926,
+        "sha256": "d6a4341c793af241aaa9d7e44f38e38f67d91ae17c33fef201fc11beecc0b75a"
+      },
+      "Shadow-r15": {
+        "path": "models/shadow-r15/results/scene-3/full.png",
+        "bytes": 19230866,
+        "sha256": "5c52b2738d05d1193c49991f2a94f5fa215f1141c24c93a87d9b870ee27fbf10"
+      },
+      "K7": {
+        "path": "references/k7/scene-3/full.png",
+        "bytes": 17750744,
+        "sha256": "e041bca685141615567c494fa7fdf50faaac92298296434eabbd14c95c44d0c3"
+      }
+    }
+  },
+  "edges": [
+    {
+      "scene": "night",
+      "endpoints": [
+        [
+          3311.119927975219,
+          567.0542677239869
+        ],
+        [
+          3502.9113282494945,
+          576.001824979061
+        ]
+      ],
+      "polarity": -1,
+      "id": "night-01",
+      "qualification": {
+        "length_px": 192.0,
+        "angle_deg": 2.6710573354117524,
+        "contrast_min": 0.13521829094513654,
+        "contrast_max": 0.15455470882220868,
+        "flat_fraction_max": 0.0788459498027199,
+        "bright_max": 0.45197566621372404,
+        "position_spread_px": 0.7797737858516371,
+        "localisation_p90_max_px": 0.3731446629351914
+      },
+      "detector": {
+        "line": 11691,
+        "part": 1
+      }
+    },
+    {
+      "scene": "night",
+      "endpoints": [
+        [
+          4682.928139425558,
+          591.6681518603507
+        ],
+        [
+          4740.407309793192,
+          600.4119262646493
+        ]
+      ],
+      "polarity": 1,
+      "id": "night-02",
+      "qualification": {
+        "length_px": 58.14042154116825,
+        "angle_deg": 8.649564590666163,
+        "contrast_min": 0.1201822954316672,
+        "contrast_max": 0.1304777890382387,
+        "flat_fraction_max": 0.03624958715902251,
+        "bright_max": 0.28855682134628297,
+        "position_spread_px": 0.5684291004743077,
+        "localisation_p90_max_px": 0.362955949046496
+      },
+      "detector": {
+        "line": 21414,
+        "part": 0
+      }
+    },
+    {
+      "scene": "night",
+      "endpoints": [
+        [
+          2129.6476439044036,
+          600.166674318549
+        ],
+        [
+          2244.2019654705964,
+          604.9476445291073
+        ]
+      ],
+      "polarity": 1,
+      "id": "night-03",
+      "qualification": {
+        "length_px": 114.65404600643126,
+        "angle_deg": 2.3898752131625054,
+        "contrast_min": 0.2549719778948659,
+        "contrast_max": 0.2782044278410084,
+        "flat_fraction_max": 0.04496086916704538,
+        "bright_max": 0.38787104189395905,
+        "position_spread_px": 0.5944542279047724,
+        "localisation_p90_max_px": 0.24723463752360061
+      },
+      "detector": {
+        "line": 2898,
+        "part": 0
+      }
+    },
+    {
+      "scene": "night",
+      "endpoints": [
+        [
+          364.77600036450923,
+          869.5539536615275
+        ],
+        [
+          370.81991638353765,
+          1061.4588026861286
+        ]
+      ],
+      "polarity": 1,
+      "id": "night-04",
+      "qualification": {
+        "length_px": 192.0,
+        "angle_deg": 1.8038963316536183,
+        "contrast_min": 0.30887217060644695,
+        "contrast_max": 0.3226398998105213,
+        "flat_fraction_max": 0.05399370174870941,
+        "bright_max": 0.7892198897950577,
+        "position_spread_px": 0.46340667141110614,
+        "localisation_p90_max_px": 0.2152384954246587
+      },
+      "detector": {
+        "line": 17397,
+        "part": 1
+      }
+    },
+    {
+      "scene": "night",
+      "endpoints": [
+        [
+          4497.698748679669,
+          1543.9148163948178
+        ],
+        [
+          4506.336895851581,
+          1352.1092314567447
+        ]
+      ],
+      "polarity": -1,
+      "id": "night-05",
+      "qualification": {
+        "length_px": 192.0,
+        "angle_deg": 2.578627578439068,
+        "contrast_min": 0.3140306438320697,
+        "contrast_max": 0.3207642027180949,
+        "flat_fraction_max": 0.025374626291718466,
+        "bright_max": 0.7253346804862209,
+        "position_spread_px": 0.21132442046547273,
+        "localisation_p90_max_px": 0.2017779227706825
+      },
+      "detector": {
+        "line": 17400,
+        "part": 1
+      }
+    },
+    {
+      "scene": "night",
+      "endpoints": [
+        [
+          1808.3340361464768,
+          1680.853411423418
+        ],
+        [
+          1952.8909394394607,
+          1685.0158512718945
+        ]
+      ],
+      "polarity": -1,
+      "id": "night-06",
+      "qualification": {
+        "length_px": 144.61681850721686,
+        "angle_deg": 1.6493460406190374,
+        "contrast_min": 0.2482874640350477,
+        "contrast_max": 0.25943627589396956,
+        "flat_fraction_max": 0.02582254841835148,
+        "bright_max": 0.4854514744524331,
+        "position_spread_px": 0.5527024819876856,
+        "localisation_p90_max_px": 0.13454603615383512
+      },
+      "detector": {
+        "line": 2298,
+        "part": 0
+      }
+    },
+    {
+      "scene": "night",
+      "endpoints": [
+        [
+          3492.7597444160806,
+          1907.763464032118
+        ],
+        [
+          3499.0455591972673,
+          1715.866386064431
+        ]
+      ],
+      "polarity": 1,
+      "id": "night-07",
+      "qualification": {
+        "length_px": 192.0,
+        "angle_deg": 1.876119920599507,
+        "contrast_min": 0.12513097224459668,
+        "contrast_max": 0.14866847639852465,
+        "flat_fraction_max": 0.07799801477900284,
+        "bright_max": 0.4331209580801991,
+        "position_spread_px": 0.1838643750218931,
+        "localisation_p90_max_px": 0.32757899654563655
+      },
+      "detector": {
+        "line": 4380,
+        "part": 1
+      }
+    },
+    {
+      "scene": "scene-1",
+      "endpoints": [
+        [
+          5478.394354760045,
+          1555.1625366374979
+        ],
+        [
+          5484.069272546123,
+          1363.246421347194
+        ]
+      ],
+      "polarity": 1,
+      "id": "scene-1-01",
+      "qualification": {
+        "length_px": 192.0,
+        "angle_deg": 1.6937302029221115,
+        "contrast_min": 0.1411176910883446,
+        "contrast_max": 0.14484822981219128,
+        "flat_fraction_max": 0.026235464049725436,
+        "bright_max": 0.575803906917572,
+        "position_spread_px": 0.24243226346808489,
+        "localisation_p90_max_px": 0.21453951713572444
+      },
+      "detector": {
+        "line": 23322,
+        "part": 1
+      }
+    },
+    {
+      "scene": "scene-1",
+      "endpoints": [
+        [
+          198.06276255057085,
+          2248.3469959372314
+        ],
+        [
+          203.6606897491188,
+          2440.265372366066
+        ]
+      ],
+      "polarity": 1,
+      "id": "scene-1-02",
+      "qualification": {
+        "length_px": 192.0,
+        "angle_deg": 1.670745110317128,
+        "contrast_min": 0.05815424662214491,
+        "contrast_max": 0.06166504192949851,
+        "flat_fraction_max": 0.049962134415173484,
+        "bright_max": 0.510962255686374,
+        "position_spread_px": 0.4706793908121861,
+        "localisation_p90_max_px": 0.28423920487309784
+      },
+      "detector": {
+        "line": 27770,
+        "part": 1
+      }
+    },
+    {
+      "scene": "scene-1",
+      "endpoints": [
+        [
+          3241.9042465009748,
+          4106.103456476802
+        ],
+        [
+          3282.6902359209002,
+          4121.195371648198
+        ]
+      ],
+      "polarity": 1,
+      "id": "scene-1-03",
+      "qualification": {
+        "length_px": 43.48865181289105,
+        "angle_deg": 20.305831764588614,
+        "contrast_min": 0.18440114587588025,
+        "contrast_max": 0.19148254950088903,
+        "flat_fraction_max": 0.07562356297959862,
+        "bright_max": 0.4146019316226682,
+        "position_spread_px": 0.4527647803437854,
+        "localisation_p90_max_px": 0.20614730229810935
+      },
+      "detector": {
+        "line": 22844,
+        "part": 0
+      }
+    },
+    {
+      "scene": "scene-2",
+      "endpoints": [
+        [
+          2410.6656636443454,
+          1048.6802207682022
+        ],
+        [
+          2525.5115824494046,
+          1064.3517616536728
+        ]
+      ],
+      "polarity": 1,
+      "id": "scene-2-01",
+      "qualification": {
+        "length_px": 115.91023362888691,
+        "angle_deg": 7.770423195293856,
+        "contrast_min": 0.16512891149121775,
+        "contrast_max": 0.16824695674909462,
+        "flat_fraction_max": 0.015806244522381767,
+        "bright_max": 0.5883835554122925,
+        "position_spread_px": 0.3042291096737488,
+        "localisation_p90_max_px": 0.18755081758797748
+      },
+      "detector": {
+        "line": 19410,
+        "part": 0
+      }
+    },
+    {
+      "scene": "scene-2",
+      "endpoints": [
+        [
+          5560.328831101571,
+          1476.6717818706418
+        ],
+        [
+          5568.479274367179,
+          1329.6508499652957
+        ]
+      ],
+      "polarity": 1,
+      "id": "scene-2-02",
+      "qualification": {
+        "length_px": 147.24667786996864,
+        "angle_deg": 3.1730752849492916,
+        "contrast_min": 0.1557500594451594,
+        "contrast_max": 0.15734845307181355,
+        "flat_fraction_max": 0.023987875280557323,
+        "bright_max": 0.5772368311882019,
+        "position_spread_px": 0.49356001190873044,
+        "localisation_p90_max_px": 0.20107193324216177
+      },
+      "detector": {
+        "line": 17110,
+        "part": 0
+      }
+    },
+    {
+      "scene": "scene-2",
+      "endpoints": [
+        [
+          588.3583096240081,
+          2171.051963811787
+        ],
+        [
+          598.4642041823777,
+          2362.785818139016
+        ]
+      ],
+      "polarity": 1,
+      "id": "scene-2-03",
+      "qualification": {
+        "length_px": 192.0,
+        "angle_deg": 3.017149991044846,
+        "contrast_min": 0.11944919297064333,
+        "contrast_max": 0.12189590435733624,
+        "flat_fraction_max": 0.04446412431782845,
+        "bright_max": 0.4888768494129181,
+        "position_spread_px": 0.5648938817358126,
+        "localisation_p90_max_px": 0.16118804584305077
+      },
+      "detector": {
+        "line": 25720,
+        "part": 1
+      }
+    },
+    {
+      "scene": "scene-3",
+      "endpoints": [
+        [
+          71.01972316131346,
+          2061.703128692297
+        ],
+        [
+          78.66793705597169,
+          1910.8442345889528
+        ]
+      ],
+      "polarity": 1,
+      "id": "scene-3-01",
+      "qualification": {
+        "length_px": 151.05264349180564,
+        "angle_deg": 2.902285067829851,
+        "contrast_min": 0.24483648003381597,
+        "contrast_max": 0.2472397913571434,
+        "flat_fraction_max": 0.03544182388238448,
+        "bright_max": 0.7782605511752893,
+        "position_spread_px": 0.5044648103988288,
+        "localisation_p90_max_px": 0.17010871570962813
+      },
+      "detector": {
+        "line": 1334,
+        "part": 0
+      }
+    },
+    {
+      "scene": "scene-3",
+      "endpoints": [
+        [
+          445.5609853778276,
+          3712.3593041017416
+        ],
+        [
+          489.2151376690474,
+          3703.9749244138834
+        ]
+      ],
+      "polarity": -1,
+      "id": "scene-3-02",
+      "qualification": {
+        "length_px": 44.452028469072005,
+        "angle_deg": 10.872047403808224,
+        "contrast_min": 0.11269988020076799,
+        "contrast_max": 0.11734287936367144,
+        "flat_fraction_max": 0.06150554408001581,
+        "bright_max": 0.4554686767615652,
+        "position_spread_px": 0.6286190766357536,
+        "localisation_p90_max_px": 0.2977057325523554
+      },
+      "detector": {
+        "line": 8193,
+        "part": 0
+      }
+    },
+    {
+      "scene": "scene-3",
+      "endpoints": [
+        [
+          4071.9131712602593,
+          3803.6031905781733
+        ],
+        [
+          4124.344641239741,
+          3811.3430984843267
+        ]
+      ],
+      "polarity": -1,
+      "id": "scene-3-03",
+      "qualification": {
+        "length_px": 52.99967187261662,
+        "angle_deg": 8.39732851331644,
+        "contrast_min": 0.14958153928282583,
+        "contrast_max": 0.1587025474622621,
+        "flat_fraction_max": 0.028199282209761086,
+        "bright_max": 0.2865293458602956,
+        "position_spread_px": 0.39624139000777414,
+        "localisation_p90_max_px": 0.14865265564026797
+      },
+      "detector": {
+        "line": 9105,
+        "part": 0
+      }
+    }
+  ]
+}

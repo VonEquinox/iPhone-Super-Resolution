@@ -1,0 +1,881 @@
+{
+  "schema": "n7-training-v6",
+  "status": "complete",
+  "arguments": {
+    "size": "M",
+    "frame_check": "plain",
+    "offset": true,
+    "main_weight": 1.0,
+    "chroma_weight": 0.5,
+    "display_weight": 0.5,
+    "pixel_snr_weight": 0.5,
+    "frame_weight": 0.2,
+    "chroma_gradient_weight": 0.0,
+    "loss_calibration": "/work1/share/vonequinox/n7-v3-verify-1305997/loss.json",
+    "preflight": "/work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json",
+    "allow_unverified_gate": true,
+    "steps": 30000,
+    "batch_256": 16,
+    "batch_512": 8,
+    "large_every": 4,
+    "lr": 0.0003,
+    "lr_floor": 0.02,
+    "weight_decay": 1e-05,
+    "grad_clip": 1.0,
+    "ema": 0.999,
+    "ema_warmup": true,
+    "warmup_steps": 1500,
+    "precision": "bf16",
+    "fast_kernels": true,
+    "prefetch_batches": true,
+    "seed": 840521,
+    "data": "/public/home/vonequinox/glasscam-training/data",
+    "mixed_manifest": "/public/home/vonequinox/glasscam-training/data/mixed-manifest-v2.json",
+    "output": "/work1/share/vonequinox/n7-m-v3-fast-1306581/training",
+    "resume": null,
+    "initialize": null,
+    "initialize_weights": null,
+    "max_seconds": 240.0,
+    "validate_every": 1000,
+    "checkpoint_every": 5000,
+    "metrics_every": 50,
+    "validation": "none",
+    "validation_config": null,
+    "registered_valid": null,
+    "registered_valid_generated": null,
+    "registered_valid_generated_sha256": null,
+    "device": "cuda",
+    "workers": 4,
+    "registration_mix": "model:0.75,ideal:0.25",
+    "allow_ideal_registration": true,
+    "registration_calibration_sha256": "b12a0bd11f4dccdb46b4075f9435589847a65f52ad1e75d0f74946fd512b3823",
+    "allow_unaccepted_registration": true,
+    "registered_train": null,
+    "registered_fraction": 0.0,
+    "registration_provider": "model",
+    "recipe": "default",
+    "context": 16,
+    "render_margin": 16,
+    "native_256": 256,
+    "native_512": 512,
+    "registration_mix_parsed": [
+      [
+        "ideal",
+        0.25
+      ],
+      [
+        "model",
+        0.75
+      ]
+    ]
+  },
+  "segments": [
+    {
+      "arguments": {
+        "size": "M",
+        "frame_check": "plain",
+        "offset": true,
+        "main_weight": 1.0,
+        "chroma_weight": 0.5,
+        "display_weight": 0.5,
+        "pixel_snr_weight": 0.5,
+        "frame_weight": 0.2,
+        "chroma_gradient_weight": 0.0,
+        "loss_calibration": "/work1/share/vonequinox/n7-v3-verify-1305997/loss.json",
+        "preflight": "/work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json",
+        "allow_unverified_gate": true,
+        "steps": 30000,
+        "batch_256": 16,
+        "batch_512": 8,
+        "large_every": 4,
+        "lr": 0.0003,
+        "lr_floor": 0.02,
+        "weight_decay": 1e-05,
+        "grad_clip": 1.0,
+        "ema": 0.999,
+        "ema_warmup": true,
+        "warmup_steps": 1500,
+        "precision": "bf16",
+        "fast_kernels": true,
+        "prefetch_batches": true,
+        "seed": 840521,
+        "data": "/public/home/vonequinox/glasscam-training/data",
+        "mixed_manifest": "/public/home/vonequinox/glasscam-training/data/mixed-manifest-v2.json",
+        "output": "/work1/share/vonequinox/n7-m-v3-fast-1306581/training",
+        "resume": null,
+        "initialize": null,
+        "initialize_weights": null,
+        "max_seconds": 240.0,
+        "validate_every": 1000,
+        "checkpoint_every": 5000,
+        "metrics_every": 50,
+        "validation": "none",
+        "validation_config": null,
+        "registered_valid": null,
+        "registered_valid_generated": null,
+        "registered_valid_generated_sha256": null,
+        "device": "cuda",
+        "workers": 4,
+        "registration_mix": "model:0.75,ideal:0.25",
+        "allow_ideal_registration": true,
+        "registration_calibration_sha256": "b12a0bd11f4dccdb46b4075f9435589847a65f52ad1e75d0f74946fd512b3823",
+        "allow_unaccepted_registration": true,
+        "registered_train": null,
+        "registered_fraction": 0.0,
+        "registration_provider": "model",
+        "recipe": "default",
+        "context": 16,
+        "render_margin": 16,
+        "native_256": 256,
+        "native_512": 512,
+        "registration_mix_parsed": [
+          [
+            "ideal",
+            0.25
+          ],
+          [
+            "model",
+            0.75
+          ]
+        ]
+      },
+      "started_utc": "2026-12-02T13:17:07Z",
+      "start_step": 0,
+      "diagnostic": true,
+      "diagnostic_reasons": [
+        "--allow-ideal-registration enabled",
+        "--allow-unaccepted-registration enabled",
+        "Requires a formally accepted v2 calibration",
+        "--allow-unverified-gate enabled",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: valid_for_gate must be true",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: diagnostic must be false",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: --allow-ideal-registration enabled",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: --allow-unaccepted-registration enabled",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: Requires a formally accepted v2 calibration",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: registration calibration is not an accepted v2",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: gate requires only model:1.0 registration and no external samples",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: complete must be true",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: valid_for_gate must be true",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: passed must be true",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: diagnostic must be false",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: row 'chroma' must have status passed, got 'blocked'",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: row 'receptive' must have status passed, got 'blocked'",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: row 'overfit' must have status passed, got 'blocked'",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: missing required row 'denoising'",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: missing required row 'boundary'",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: missing required row 'distribution'"
+      ],
+      "gate": {
+        "allow_unverified": true,
+        "loss_calibration": {
+          "sha256": "5680d6646008c3429d70640d271751fcb181e369cabfb784288ee9f820f01ba6",
+          "contract_sha256": "5ef1b245db7bfc07a239302e5291bece1ca272ef4eb7bb5462f5ddbb743a92fc",
+          "passed": false,
+          "reasons": [
+            "valid_for_gate must be true",
+            "diagnostic must be false",
+            "report diagnostic reason: --allow-ideal-registration enabled",
+            "report diagnostic reason: --allow-unaccepted-registration enabled",
+            "report diagnostic reason: Requires a formally accepted v2 calibration",
+            "report diagnostic reason: registration calibration is not an accepted v2",
+            "report diagnostic reason: gate requires only model:1.0 registration and no external samples"
+          ]
+        },
+        "preflight": {
+          "sha256": "5d6f0d07fdc3ff393436d5dca7e51b44e9367def74e516e06112a4850d739b73",
+          "contract_sha256": "303808d7fdb0e73d940808204f8b7c2a20436a279ac132b80ab0f5e0c02957bb",
+          "passed": false,
+          "reasons": [
+            "complete must be true",
+            "valid_for_gate must be true",
+            "passed must be true",
+            "diagnostic must be false",
+            "row 'chroma' must have status passed, got 'blocked'",
+            "row 'receptive' must have status passed, got 'blocked'",
+            "row 'overfit' must have status passed, got 'blocked'",
+            "missing required row 'denoising'",
+            "missing required row 'boundary'",
+            "missing required row 'distribution'"
+          ]
+        }
+      },
+      "validation": null,
+      "environment": {
+        "required": {
+          "python": "3.12.6",
+          "torch": "2.7.1",
+          "numpy": "1.26.4",
+          "pillow": "12.3.0",
+          "system": "Linux",
+          "machine": "x86_64",
+          "device_type": "cuda",
+          "cuda": null,
+          "hip": "6.3.26093",
+          "deterministic": false,
+          "warn_only": false,
+          "matmul_precision": "highest",
+          "backend_build_sha256": "c77d463a00533b6df89a28a44c8177ec4416ae11e110d17bc9c9a4cd87ffb19b",
+          "device_name": "BW",
+          "device_capability": [
+            9,
+            3
+          ],
+          "amdgpu_driver": null,
+          "dnn_version": 2018000,
+          "matmul_tf32": false,
+          "convolution_tf32": false,
+          "convolution_benchmark": true,
+          "convolution_deterministic": false,
+          "workspace": null
+        },
+        "observed": {
+          "node": "a02r4n04",
+          "platform": "Linux-5.10.134-17.1.3.sga8.x86_64-x86_64-with-glibc2.28",
+          "device": "cuda:0",
+          "threads": 8,
+          "interop_threads": 128,
+          "thread_env": {
+            "OMP_NUM_THREADS": "8",
+            "MKL_NUM_THREADS": "8",
+            "VECLIB_MAXIMUM_THREADS": null,
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        }
+      },
+      "last_step": 81,
+      "stop_reason": "max_seconds",
+      "status": "paused"
+    },
+    {
+      "arguments": {
+        "size": "M",
+        "frame_check": "plain",
+        "offset": true,
+        "main_weight": 1.0,
+        "chroma_weight": 0.5,
+        "display_weight": 0.5,
+        "pixel_snr_weight": 0.5,
+        "frame_weight": 0.2,
+        "chroma_gradient_weight": 0.0,
+        "loss_calibration": "/work1/share/vonequinox/n7-v3-verify-1305997/loss.json",
+        "preflight": "/work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json",
+        "allow_unverified_gate": true,
+        "steps": 30000,
+        "batch_256": 16,
+        "batch_512": 8,
+        "large_every": 4,
+        "lr": 0.0003,
+        "lr_floor": 0.02,
+        "weight_decay": 1e-05,
+        "grad_clip": 1.0,
+        "ema": 0.999,
+        "ema_warmup": true,
+        "warmup_steps": 1500,
+        "precision": "bf16",
+        "fast_kernels": true,
+        "prefetch_batches": true,
+        "seed": 840521,
+        "data": "/public/home/vonequinox/glasscam-training/data",
+        "mixed_manifest": "/public/home/vonequinox/glasscam-training/data/mixed-manifest-v2.json",
+        "output": "/work1/share/vonequinox/n7-m-v3-fast-1306581/training",
+        "resume": "/work1/share/vonequinox/n7-m-v3-fast-1306581/training/last.pt",
+        "initialize": null,
+        "initialize_weights": null,
+        "max_seconds": 42674.0,
+        "validate_every": 1000,
+        "checkpoint_every": 5000,
+        "metrics_every": 50,
+        "validation": "none",
+        "validation_config": null,
+        "registered_valid": null,
+        "registered_valid_generated": null,
+        "registered_valid_generated_sha256": null,
+        "device": "cuda",
+        "workers": 4,
+        "registration_mix": "model:0.75,ideal:0.25",
+        "allow_ideal_registration": true,
+        "registration_calibration_sha256": "b12a0bd11f4dccdb46b4075f9435589847a65f52ad1e75d0f74946fd512b3823",
+        "allow_unaccepted_registration": true,
+        "registered_train": null,
+        "registered_fraction": 0.0,
+        "registration_provider": "model",
+        "recipe": "default",
+        "context": 16,
+        "render_margin": 16,
+        "native_256": 256,
+        "native_512": 512,
+        "registration_mix_parsed": [
+          [
+            "ideal",
+            0.25
+          ],
+          [
+            "model",
+            0.75
+          ]
+        ]
+      },
+      "started_utc": "2026-12-02T13:21:25Z",
+      "start_step": 81,
+      "diagnostic": true,
+      "diagnostic_reasons": [
+        "--allow-ideal-registration enabled",
+        "--allow-unaccepted-registration enabled",
+        "Requires a formally accepted v2 calibration",
+        "--allow-unverified-gate enabled",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: valid_for_gate must be true",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: diagnostic must be false",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: --allow-ideal-registration enabled",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: --allow-unaccepted-registration enabled",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: Requires a formally accepted v2 calibration",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: registration calibration is not an accepted v2",
+        "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: gate requires only model:1.0 registration and no external samples",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: complete must be true",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: valid_for_gate must be true",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: passed must be true",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: diagnostic must be false",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: row 'chroma' must have status passed, got 'blocked'",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: row 'receptive' must have status passed, got 'blocked'",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: row 'overfit' must have status passed, got 'blocked'",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: missing required row 'denoising'",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: missing required row 'boundary'",
+        "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: missing required row 'distribution'"
+      ],
+      "gate": {
+        "allow_unverified": true,
+        "loss_calibration": {
+          "sha256": "5680d6646008c3429d70640d271751fcb181e369cabfb784288ee9f820f01ba6",
+          "contract_sha256": "5ef1b245db7bfc07a239302e5291bece1ca272ef4eb7bb5462f5ddbb743a92fc",
+          "passed": false,
+          "reasons": [
+            "valid_for_gate must be true",
+            "diagnostic must be false",
+            "report diagnostic reason: --allow-ideal-registration enabled",
+            "report diagnostic reason: --allow-unaccepted-registration enabled",
+            "report diagnostic reason: Requires a formally accepted v2 calibration",
+            "report diagnostic reason: registration calibration is not an accepted v2",
+            "report diagnostic reason: gate requires only model:1.0 registration and no external samples"
+          ]
+        },
+        "preflight": {
+          "sha256": "5d6f0d07fdc3ff393436d5dca7e51b44e9367def74e516e06112a4850d739b73",
+          "contract_sha256": "303808d7fdb0e73d940808204f8b7c2a20436a279ac132b80ab0f5e0c02957bb",
+          "passed": false,
+          "reasons": [
+            "complete must be true",
+            "valid_for_gate must be true",
+            "passed must be true",
+            "diagnostic must be false",
+            "row 'chroma' must have status passed, got 'blocked'",
+            "row 'receptive' must have status passed, got 'blocked'",
+            "row 'overfit' must have status passed, got 'blocked'",
+            "missing required row 'denoising'",
+            "missing required row 'boundary'",
+            "missing required row 'distribution'"
+          ]
+        }
+      },
+      "validation": null,
+      "environment": {
+        "required": {
+          "python": "3.12.6",
+          "torch": "2.7.1",
+          "numpy": "1.26.4",
+          "pillow": "12.3.0",
+          "system": "Linux",
+          "machine": "x86_64",
+          "device_type": "cuda",
+          "cuda": null,
+          "hip": "6.3.26093",
+          "deterministic": false,
+          "warn_only": false,
+          "matmul_precision": "highest",
+          "backend_build_sha256": "c77d463a00533b6df89a28a44c8177ec4416ae11e110d17bc9c9a4cd87ffb19b",
+          "device_name": "BW",
+          "device_capability": [
+            9,
+            3
+          ],
+          "amdgpu_driver": null,
+          "dnn_version": 2018000,
+          "matmul_tf32": false,
+          "convolution_tf32": false,
+          "convolution_benchmark": true,
+          "convolution_deterministic": false,
+          "workspace": null
+        },
+        "observed": {
+          "node": "a02r4n04",
+          "platform": "Linux-5.10.134-17.1.3.sga8.x86_64-x86_64-with-glibc2.28",
+          "device": "cuda:0",
+          "threads": 8,
+          "interop_threads": 128,
+          "thread_env": {
+            "OMP_NUM_THREADS": "8",
+            "MKL_NUM_THREADS": "8",
+            "VECLIB_MAXIMUM_THREADS": null,
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        }
+      },
+      "pixel_verification": "identity_only",
+      "environment_difference": [],
+      "last_step": 30000,
+      "stop_reason": "budget",
+      "status": "complete"
+    }
+  ],
+  "diagnostic": true,
+  "diagnostic_reasons": [
+    "--allow-ideal-registration enabled",
+    "--allow-unaccepted-registration enabled",
+    "Requires a formally accepted v2 calibration",
+    "--allow-unverified-gate enabled",
+    "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: valid_for_gate must be true",
+    "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: diagnostic must be false",
+    "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: --allow-ideal-registration enabled",
+    "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: --allow-unaccepted-registration enabled",
+    "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: Requires a formally accepted v2 calibration",
+    "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: registration calibration is not an accepted v2",
+    "--loss-calibration /work1/share/vonequinox/n7-v3-verify-1305997/loss.json: report diagnostic reason: gate requires only model:1.0 registration and no external samples",
+    "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: complete must be true",
+    "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: valid_for_gate must be true",
+    "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: passed must be true",
+    "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: diagnostic must be false",
+    "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: row 'chroma' must have status passed, got 'blocked'",
+    "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: row 'receptive' must have status passed, got 'blocked'",
+    "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: row 'overfit' must have status passed, got 'blocked'",
+    "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: missing required row 'denoising'",
+    "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: missing required row 'boundary'",
+    "--preflight /work1/share/vonequinox/n7-v3-recheck-1306368/gpu7/preflight.json: missing required row 'distribution'"
+  ],
+  "registration": {
+    "model": true,
+    "allow_unaccepted": true,
+    "allow_ideal": true,
+    "diagnostic_reasons": [
+      "--allow-ideal-registration enabled",
+      "--allow-unaccepted-registration enabled",
+      "Requires a formally accepted v2 calibration"
+    ],
+    "sha256": "b12a0bd11f4dccdb46b4075f9435589847a65f52ad1e75d0f74946fd512b3823",
+    "schema": "n7-registration-error-v1",
+    "accepted": false,
+    "acceptance": null,
+    "diagnostic": true
+  },
+  "gate": {
+    "allow_unverified": true,
+    "loss_calibration": {
+      "sha256": "5680d6646008c3429d70640d271751fcb181e369cabfb784288ee9f820f01ba6",
+      "contract_sha256": "5ef1b245db7bfc07a239302e5291bece1ca272ef4eb7bb5462f5ddbb743a92fc",
+      "passed": false,
+      "reasons": [
+        "valid_for_gate must be true",
+        "diagnostic must be false",
+        "report diagnostic reason: --allow-ideal-registration enabled",
+        "report diagnostic reason: --allow-unaccepted-registration enabled",
+        "report diagnostic reason: Requires a formally accepted v2 calibration",
+        "report diagnostic reason: registration calibration is not an accepted v2",
+        "report diagnostic reason: gate requires only model:1.0 registration and no external samples"
+      ]
+    },
+    "preflight": {
+      "sha256": "5d6f0d07fdc3ff393436d5dca7e51b44e9367def74e516e06112a4850d739b73",
+      "contract_sha256": "303808d7fdb0e73d940808204f8b7c2a20436a279ac132b80ab0f5e0c02957bb",
+      "passed": false,
+      "reasons": [
+        "complete must be true",
+        "valid_for_gate must be true",
+        "passed must be true",
+        "diagnostic must be false",
+        "row 'chroma' must have status passed, got 'blocked'",
+        "row 'receptive' must have status passed, got 'blocked'",
+        "row 'overfit' must have status passed, got 'blocked'",
+        "missing required row 'denoising'",
+        "missing required row 'boundary'",
+        "missing required row 'distribution'"
+      ]
+    }
+  },
+  "validation": null,
+  "contract": {
+    "schema": "n7-training-v6",
+    "checkpoint_contract": "n7-camera-linear-2x-v3",
+    "precision": "bf16",
+    "model": {
+      "network": {
+        "widths": [
+          64,
+          96,
+          128,
+          192,
+          256
+        ],
+        "encoder": [
+          2,
+          2,
+          4,
+          4
+        ],
+        "middle": 6,
+        "decoder": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "detail_width": 32,
+        "frame_width": 32,
+        "frame_layers": 3,
+        "frame_gap": 0
+      },
+      "frame_check": true,
+      "offset": true,
+      "fill_levels": 6,
+      "lowpass_radius": 1
+    },
+    "seed": 840521,
+    "steps": 30000,
+    "address_space": "low-62-bits-v1",
+    "simulator": {
+      "256": {
+        "native_size": 256,
+        "context": 16,
+        "render_margin": 16,
+        "source_origin": [
+          0,
+          0
+        ],
+        "full_size": null,
+        "registration_provider": "model",
+        "recipe": "default",
+        "analytic_probability": 0.25,
+        "flat_probability": 0.05,
+        "bright_probability": 0.03,
+        "night_probability": 0.6,
+        "hdr_probability": 0.05,
+        "chroma_probability": 0.15,
+        "occlusion_probability": 0.06,
+        "hard_occlusion_probability": 0.5,
+        "partial_clip_probability": 0.08,
+        "deep_dark_probability": 0.35,
+        "reference_event_probability": 0.1,
+        "nonrigid_probability": 0.3,
+        "fixed_occluder_probability": 0.5,
+        "deep_dark_range": [
+          0.0005,
+          0.002
+        ],
+        "scene_family": null,
+        "flat_level": null,
+        "highlight_mode": null,
+        "partial_window_level": 1.015,
+        "all_window_level": 1.4,
+        "camera_response": true,
+        "render_phase": [
+          0.0,
+          0.0
+        ],
+        "exposure_ev": null,
+        "motion_mode": null,
+        "rotation_max": 0.0035,
+        "psf_sigma": null,
+        "optics_path": null,
+        "colour_shift_std": null,
+        "smear": true,
+        "noise": true,
+        "noise_jitter": null,
+        "prnu_std": 0.0015,
+        "quantize": true,
+        "white_level": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "native_black": 2112,
+        "native_white": 16380,
+        "stripe_rows": null,
+        "label_stripe_cells": null,
+        "offset_correction": true,
+        "source_side": 640,
+        "sensor_size": [
+          3024,
+          4032
+        ],
+        "roi": "addressed-aligned-32-per-step-v1"
+      },
+      "512": {
+        "native_size": 512,
+        "context": 16,
+        "render_margin": 16,
+        "source_origin": [
+          0,
+          0
+        ],
+        "full_size": null,
+        "registration_provider": "model",
+        "recipe": "default",
+        "analytic_probability": 0.25,
+        "flat_probability": 0.05,
+        "bright_probability": 0.03,
+        "night_probability": 0.6,
+        "hdr_probability": 0.05,
+        "chroma_probability": 0.15,
+        "occlusion_probability": 0.06,
+        "hard_occlusion_probability": 0.5,
+        "partial_clip_probability": 0.08,
+        "deep_dark_probability": 0.35,
+        "reference_event_probability": 0.1,
+        "nonrigid_probability": 0.3,
+        "fixed_occluder_probability": 0.5,
+        "deep_dark_range": [
+          0.0005,
+          0.002
+        ],
+        "scene_family": null,
+        "flat_level": null,
+        "highlight_mode": null,
+        "partial_window_level": 1.015,
+        "all_window_level": 1.4,
+        "camera_response": true,
+        "render_phase": [
+          0.0,
+          0.0
+        ],
+        "exposure_ev": null,
+        "motion_mode": null,
+        "rotation_max": 0.0035,
+        "psf_sigma": null,
+        "optics_path": null,
+        "colour_shift_std": null,
+        "smear": true,
+        "noise": true,
+        "noise_jitter": null,
+        "prnu_std": 0.0015,
+        "quantize": true,
+        "white_level": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "native_black": 2112,
+        "native_white": 16380,
+        "stripe_rows": null,
+        "label_stripe_cells": null,
+        "offset_correction": true,
+        "source_side": 1152,
+        "sensor_size": [
+          3024,
+          4032
+        ],
+        "roi": "addressed-aligned-32-per-step-v1"
+      }
+    },
+    "schedule": {
+      "batch_256": 16,
+      "batch_512": 8,
+      "large_every": 4
+    },
+    "sampling": {
+      "natural_sources": {
+        "div2k": 0.3333333333333333,
+        "pixelshift200": 0.6666666666666666
+      },
+      "scene_families": {
+        "natural": 0.67,
+        "analytic": 0.25,
+        "flat": 0.05,
+        "bright_window": 0.03
+      },
+      "independent_chroma": 0.0375,
+      "night": 0.6
+    },
+    "registration": {
+      "mix": [
+        [
+          "ideal",
+          0.25
+        ],
+        [
+          "model",
+          0.75
+        ]
+      ],
+      "registered_fraction": 0.0,
+      "registered_train": null,
+      "calibration_gate": {
+        "model": true,
+        "allow_unaccepted": true,
+        "allow_ideal": true,
+        "diagnostic_reasons": [
+          "--allow-ideal-registration enabled",
+          "--allow-unaccepted-registration enabled",
+          "Requires a formally accepted v2 calibration"
+        ],
+        "sha256": "b12a0bd11f4dccdb46b4075f9435589847a65f52ad1e75d0f74946fd512b3823",
+        "schema": "n7-registration-error-v1",
+        "accepted": false,
+        "acceptance": null,
+        "diagnostic": true
+      }
+    },
+    "data": {
+      "mixed_manifest_sha256": "40c958a0e84c3a05e4b23a9c8d515d1ade02d8feceffc3d13af41d96d138b14f",
+      "pixelshift_manifest_sha256": "7858affc544c506aa7dd8bb1a4f5fa7c0d9bcc5de676002ceee52b7ffef834b4",
+      "div2k_manifest_sha256": "dd0161d0735f688aa477ab931c57ad38b111567f5514e1ccddd5699e4e51ac05",
+      "pixels": {
+        "sha256": "788bfedbcfec5272da49b9eed920485c2ad1ba54fd7aed4838fe5275a361e071",
+        "pixelshift_files": 3,
+        "div2k_files": 800
+      }
+    },
+    "calibration": {
+      "camera.json": "d7b228f0b5ab85bd181875500bd04767d1461122db8118316841a9a176c7628d",
+      "noise.json": "76f7f96c1d151ae5a07bb98376a0c199633bb16872c4c79c36ccfe199f01b747",
+      "motion.json": "ef6ec8dc93dc0a019dcec973d1a6789af690e092be113668e8fa15a93de8eab9",
+      "registration.json": "b12a0bd11f4dccdb46b4075f9435589847a65f52ad1e75d0f74946fd512b3823",
+      "optics.json": "91942c0a5d594ac9dfbebb00dafe24d10c3a0ebe74a386bcfa96f53cd106762d"
+    },
+    "gate": {
+      "allow_unverified": true,
+      "loss_calibration": {
+        "sha256": "5680d6646008c3429d70640d271751fcb181e369cabfb784288ee9f820f01ba6",
+        "contract_sha256": "5ef1b245db7bfc07a239302e5291bece1ca272ef4eb7bb5462f5ddbb743a92fc",
+        "passed": false,
+        "reasons": [
+          "valid_for_gate must be true",
+          "diagnostic must be false",
+          "report diagnostic reason: --allow-ideal-registration enabled",
+          "report diagnostic reason: --allow-unaccepted-registration enabled",
+          "report diagnostic reason: Requires a formally accepted v2 calibration",
+          "report diagnostic reason: registration calibration is not an accepted v2",
+          "report diagnostic reason: gate requires only model:1.0 registration and no external samples"
+        ]
+      },
+      "preflight": {
+        "sha256": "5d6f0d07fdc3ff393436d5dca7e51b44e9367def74e516e06112a4850d739b73",
+        "contract_sha256": "303808d7fdb0e73d940808204f8b7c2a20436a279ac132b80ab0f5e0c02957bb",
+        "passed": false,
+        "reasons": [
+          "complete must be true",
+          "valid_for_gate must be true",
+          "passed must be true",
+          "diagnostic must be false",
+          "row 'chroma' must have status passed, got 'blocked'",
+          "row 'receptive' must have status passed, got 'blocked'",
+          "row 'overfit' must have status passed, got 'blocked'",
+          "missing required row 'denoising'",
+          "missing required row 'boundary'",
+          "missing required row 'distribution'"
+        ]
+      }
+    },
+    "source_snapshot": {
+      "kind": "snapshot",
+      "sha256": "5ef24854ac4fd749de83d13feea8672cfc908d1252461f69bad3b76d5b14e703"
+    },
+    "loss": {
+      "weights": {
+        "main": 1.0,
+        "chroma": 0.5,
+        "display": 0.5,
+        "pixel_snr": 0.5,
+        "frame": 0.2,
+        "chroma_gradient": 0.0
+      },
+      "normalizers": {
+        "main": 0.09323154573746709,
+        "chroma": 0.09809622841166799,
+        "display": 0.25916473247539396,
+        "pixel_snr": 0.44018353598886395,
+        "frame": 0.32145545332153735,
+        "chroma_gradient": 0.1761167982868001
+      },
+      "calibration_sha256": "5680d6646008c3429d70640d271751fcb181e369cabfb784288ee9f820f01ba6",
+      "frame_check": "plain",
+      "offset": true,
+      "reference_frame": false,
+      "frame_margin_cells": 3,
+      "display_exposure": 1.0,
+      "pooling_levels": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    "optimizer": {
+      "kind": "AdamW",
+      "lr": 0.0003,
+      "weight_decay": 1e-05,
+      "grad_clip": 1.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "amsgrad": false,
+      "foreach": true,
+      "fused": false
+    },
+    "scheduler": {
+      "kind": "linear_then_cosine",
+      "warmup_steps": 1500,
+      "floor": 0.02
+    },
+    "ema": 0.999,
+    "ema_warmup": true,
+    "checkpoint_every": 5000,
+    "validation": {
+      "mode": "none",
+      "every": 1000,
+      "weights": "ema"
+    }
+  },
+  "contract_sha256": "9bca60f8082a714a4078f9d6daac2a76f0a016e1ab87d5f866f48ab0800a8e7a",
+  "runtime_contract": {
+    "python": "3.12.6",
+    "torch": "2.7.1",
+    "numpy": "1.26.4",
+    "pillow": "12.3.0",
+    "system": "Linux",
+    "machine": "x86_64",
+    "device_type": "cuda",
+    "cuda": null,
+    "hip": "6.3.26093",
+    "deterministic": false,
+    "warn_only": false,
+    "matmul_precision": "highest",
+    "backend_build_sha256": "c77d463a00533b6df89a28a44c8177ec4416ae11e110d17bc9c9a4cd87ffb19b",
+    "device_name": "BW",
+    "device_capability": [
+      9,
+      3
+    ],
+    "amdgpu_driver": null,
+    "dnn_version": 2018000,
+    "matmul_tf32": false,
+    "convolution_tf32": false,
+    "convolution_benchmark": true,
+    "convolution_deterministic": false,
+    "workspace": null
+  },
+  "parameters": 14937617,
+  "pixel_verification": {
+    "status": "verified",
+    "sha256": "788bfedbcfec5272da49b9eed920485c2ad1ba54fd7aed4838fe5275a361e071",
+    "pixelshift_files": 3,
+    "div2k_files": 800
+  },
+  "inference_weights": "--weights ema",
+  "safe_checkpoint": {
+    "path": "/work1/share/vonequinox/n7-m-v3-fast-1306581/training/last.pt",
+    "step": 30000
+  },
+  "initialization": null,
+  "last_step": 30000,
+  "budget_completed": true,
+  "stop_reason": "budget"
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "glasscam-candidate-camera-v1",
+  "contract": "n7-camera-linear-2x-v5",
+  "scene": "scene-3",
+  "frames_1based": [
+    4,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+  ],
+  "reference_frame_1based": 4,
+  "numerical_spec_sha256": "982f1c6341fcc0bb1196f621ce1c42cd124861d9ff8749cb2bf438fd2cfc5678",
+  "render_contract_sha256": "f7a6f58c1efa57fa5d9f41d799d0c011cef702f5b7f8dcf6cf3ee634369f19b7",
+  "camera": {
+    "path": "camera.f32",
+    "shape": [
+      6048,
+      8064,
+      3
+    ],
+    "dtype": "<f4",
+    "domain": "camera-linear-pre-stage3",
+    "sha256": "f7bb1bfc3b095aab3c350e22a3847644e968dd803882ab7e80de06583b19cab8"
+  },
+  "model": {
+    "name": "N7-M-v5-8624-EMA",
+    "weights": "ema",
+    "checkpoint_sha256": "0bb336fc8801f21de935233746ad80c90a80e90bb383e6aff49d23b68530ee08",
+    "config": {
+      "network": {
+        "widths": [
+          64,
+          96,
+          128,
+          192,
+          256
+        ],
+        "encoder": [
+          2,
+          2,
+          4,
+          4
+        ],
+        "middle": 6,
+        "decoder": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "detail_width": 32,
+        "frame_width": 32,
+        "frame_layers": 3,
+        "frame_gap": 0
+      },
+      "frame_check": true,
+      "offset": true,
+      "fill_levels": 6,
+      "lowpass_radius": 1
+    },
+    "selected_step": 8624,
+    "parameters": 14953214,
+    "nonzero_head": true
+  },
+  "native_metadata_sha256": "a328aee7e44668d46484296ce1b844f4820f34d2b6828bd379d751daf8ed03ca",
+  "protocol_sha256": "aacce6353d42744573807826bdf8e766ec3e20a692eb482e885cb4f404e6e89e",
+  "input_hashes_verified": true,
+  "device": "mps",
+  "torch": "2.15.0",
+  "model_arithmetic": "fp32",
+  "sensor_arithmetic": "float32",
+  "tile_cells": 256,
+  "overlap_cells": 128,
+  "tiles": 48,
+  "exact_tiling": false,
+  "tiling_requirements": {
+    "halo_native": 864,
+    "halo_cells": 432,
+    "alignment_native": 32,
+    "alignment_cells": 16,
+    "prior_halo_cells": 380,
+    "fill_halo_sites": 189,
+    "lowpass_radius_cells": 1,
+    "bilinear_halo_cells": 1,
+    "frame_context_native": 24
+  },
+  "stitching": {
+    "mode": "normalized-raised-cosine",
+    "blend_native": 128
+  },
+  "pixel_range": [
+    -0.0035980164539068937,
+    0.8951529264450073
+  ],
+  "all_pixels_finite": true,
+  "max_physical_difference": 0.4787808954715729,
+  "output_equals_physical": false,
+  "timing_seconds": {
+    "load_and_verify": 0.4266425420064479,
+    "prepare_infer_write": 110.1449187079561,
+    "total_to_output_before_final_hash": 110.57156124996254
+  },
+  "memory": {
+    "process_maxrss_platform_units": 1182400512,
+    "mps_sampled_peak_allocated_bytes": 3803763200,
+    "mps_sampled_peak_driver_bytes": 10419847168,
+    "sampling_interval_seconds": 0.01,
+    "peak_method": "sampled; may miss shorter peaks; driver includes allocator cache"
+  },
+  "quality_acceptance": false
+}

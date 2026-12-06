@@ -1,0 +1,6 @@
+numpy
+Pillow
+# Required for prepare_raw.py only
+scipy
+rawpy
+# For PyTorch CPU/MPS/CUDA inference, install torch for your platform separately.

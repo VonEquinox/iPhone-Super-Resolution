@@ -1,0 +1,10 @@
+{
+  "source_checkpoint": "step-00008624.pt",
+  "source_checkpoint_sha256": "0bb336fc8801f21de935233746ad80c90a80e90bb383e6aff49d23b68530ee08",
+  "weight_branch": "ema",
+  "step": 8624,
+  "ema_only_file": "n7v5-m-step-00008624-ema.pt",
+  "ema_only_sha256": "ec67147c120cfab6ff5ad4633792834bc77d133dd9d35f2b674a12fc190195e9",
+  "app_file": "n7v5-m-ema-fp16.bin",
+  "app_file_sha256": "f17bba38251468449b4852b57d82c938f9c8b41963685191f3ff15092377b962"
+}

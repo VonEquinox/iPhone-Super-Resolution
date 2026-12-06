@@ -1,0 +1,27 @@
+{
+  "sigma_native": [
+    0.30,
+    0.52
+  ],
+  "channel_jitter": 0.05,
+  "green_multiplier": 1.0,
+  "colour_shift_std": 0.025,
+  "lca_radial_power": 0.75,
+  "lca_r_range": [
+    0.28,
+    0.45
+  ],
+  "lca_b_range": [
+    0.08,
+    0.26
+  ],
+  "loca_r_max": 0.85,
+  "loca_b_max": 1.50,
+  "loca_r_axial_max": 0.45,
+  "loca_b_axial_max": 0.90,
+  "loca_r_corner_max": 0.75,
+  "loca_b_corner_max": 1.25,
+  "loca_sample_power": 0.6,
+  "calibrated": true,
+  "source": "iPhone 18 Pro Max native 4032x3024 linear BGGR RAW direct measurements across /tmp/n7-m28000-real.lIbS6T/evidence/{scene-1,scene-2,scene-3,night} and v4-full MTF_B/G forensic audit (frame-0 null control |G2-G1| med=0.006-0.012 nat px). In-focus center PSF sigma_native=[0.30,0.52] (sharpest day edges 0.29-0.52 px, channel_jitter=0.05). Opposite-sign radial LCA (r^0.75): R-G outward p90=0.354-0.410 max=0.432 px (lca_r_range=[0.28,0.45]), B-G inward p90=0.139-0.292 px (lca_b_range=[0.08,0.26]), scene-2/roi-01 corner r=0.97 |R-B|=0.594 px, plus isotropic jitter colour_shift_std=0.025. V5-D1 orthogonal decomposed LoCA with u^0.6 top-heavy sampling (loca_sample_power=0.6): on-axis/near-center depth-of-field axial dispersion (r^0: scene-2/roi-03 dSigma_B=1.00 px, scene-1/roi-01 dSigma_B=0.95 px, night/flat-wall MTF_B/G=0.745 -> loca_r_axial_max=0.45, loca_b_axial_max=0.90) combined via hypot with corner quadratic field-curvature LoCA (r^2: scene-1/roi-04 dSigma_B=1.50 px MTF_B/G=0.652, scene-3/roi-04 dSigma_R=1.50 px -> loca_r_corner_max=0.75, loca_b_corner_max=1.25; ~25-30% of training crops sample dSigma_B in [0.85, 1.45] px)."
+}

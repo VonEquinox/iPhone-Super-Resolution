@@ -1,0 +1,54 @@
+{
+  "contract": "n7-camera-linear-2x-v5",
+  "model": "N7-M v5",
+  "format_version": 1,
+  "weights_file": "n7v5-m-ema-fp16.bin",
+  "weights_bytes": 29926086,
+  "weights_sha256": "f17bba38251468449b4852b57d82c938f9c8b41963685191f3ff15092377b962",
+  "header_json_bytes": 19405,
+  "payload_offset": 19456,
+  "payload_bytes": 29906630,
+  "payload_sha256": "ecceeb2f8b90598c510d68ae8e0b1cb3826bab2fde43760996983e26b34611d5",
+  "alignment_bytes": 64,
+  "dtype": "float16",
+  "endianness": "little",
+  "tensor_count": 184,
+  "parameter_count": 14953214,
+  "frame_check_parameter_count": 23523,
+  "prior_parameter_count": 14929691,
+  "source_checkpoint_sha256": "0bb336fc8801f21de935233746ad80c90a80e90bb383e6aff49d23b68530ee08",
+  "source_step": 8624,
+  "source_key": "ema",
+  "model_config": {
+    "network": {
+      "widths": [
+        64,
+        96,
+        128,
+        192,
+        256
+      ],
+      "encoder": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "middle": 6,
+      "decoder": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "detail_width": 32,
+      "frame_width": 32,
+      "frame_layers": 3,
+      "frame_gap": 0
+    },
+    "frame_check": true,
+    "offset": true,
+    "fill_levels": 6,
+    "lowpass_radius": 1
+  }
+}

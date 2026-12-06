@@ -1,0 +1,553 @@
+{
+  "schema": "glasscam-n7v5-parity-v1",
+  "contract": "n7-camera-linear-2x-v5",
+  "source_checkpoint_sha256": "0bb336fc8801f21de935233746ad80c90a80e90bb383e6aff49d23b68530ee08",
+  "source_step": 8624,
+  "source_key": "ema",
+  "exported_weights_sha256": "f17bba38251468449b4852b57d82c938f9c8b41963685191f3ff15092377b962",
+  "dimensions": {
+    "frames": 7,
+    "height": 64,
+    "width": 64,
+    "packed_height": 32,
+    "packed_width": 32,
+    "flow_height": 4,
+    "flow_width": 4,
+    "output_height": 128,
+    "output_width": 128
+  },
+  "cfa": [
+    0,
+    1,
+    1,
+    2
+  ],
+  "white": 1.0,
+  "fill_levels": 6,
+  "lowpass_radius": 1,
+  "tiled_spec": {
+    "tile_cells": 16,
+    "overlap_cells": 16,
+    "exact": false,
+    "feather": true,
+    "blend_native": 16,
+    "tiles": 4,
+    "tiling_requirements": {
+      "halo_native": 864,
+      "halo_cells": 432,
+      "alignment_native": 32,
+      "alignment_cells": 16,
+      "prior_halo_cells": 380,
+      "fill_halo_sites": 189,
+      "lowpass_radius_cells": 1,
+      "bilinear_halo_cells": 1,
+      "frame_context_native": 24
+    }
+  },
+  "fp16_execution": {
+    "device": "mps",
+    "torch_version": "2.15.0",
+    "weights_source": "n7v5-m-ema-fp16.bin (pure float16 FrameCheck & Prior weights/activations, float32 sensor math)",
+    "notes": "confidence_fp16/offset_fp16 and residual_fp16 run FP16 FrameCheck and FP16 Prior on the exact FP32 stage inputs (frame_inputs, statistics/auxiliary clamped [-1024,1024] -> fp16). out_fp16 and out_tiled_fp16 run the full end-to-end FP16-network / FP32-sensor pipeline."
+  },
+  "layout": {
+    "order": "C",
+    "endianness": "little",
+    "dtype_codes": {
+      "<f4": "IEEE-754 float32 LE",
+      "u1": "uint8",
+      "<u4": "uint32 LE"
+    }
+  },
+  "files": {
+    "raw.f32": {
+      "path": "raw.f32",
+      "dtype": "<f4",
+      "shape": [
+        7,
+        64,
+        64
+      ],
+      "nbytes": 114688,
+      "sha256": "fb246637ade58b6439b0c593cdce3ff16193fd7d55e0ed50e6328e5c913fbb22",
+      "min": -55.0,
+      "max": 88.0,
+      "mean": 0.3618219494819641
+    },
+    "kinds.u8": {
+      "path": "kinds.u8",
+      "dtype": "u1",
+      "shape": [
+        7,
+        64,
+        64
+      ],
+      "nbytes": 28672,
+      "sha256": "bf25e9b342b53048a83bbd7c2b524316d59dfc534991e5fea3bba6f64980a74f",
+      "min": 0,
+      "max": 7
+    },
+    "flow.f32": {
+      "path": "flow.f32",
+      "dtype": "<f4",
+      "shape": [
+        7,
+        4,
+        4,
+        2
+      ],
+      "nbytes": 896,
+      "sha256": "0f389332144ef8a905bd04c960b8e17f2efdc55149f24c217243628c58c2bfc0",
+      "min": -5.788671970367432,
+      "max": 5.973828315734863,
+      "mean": -0.043236590921878815
+    },
+    "reliability.f32": {
+      "path": "reliability.f32",
+      "dtype": "<f4",
+      "shape": [
+        7,
+        32,
+        32
+      ],
+      "nbytes": 28672,
+      "sha256": "b36e74b3f5bec6899d899d3e082133c124a86cd424dbb58465be43c4adaa1cce",
+      "min": 0.10000000149011612,
+      "max": 1.0,
+      "mean": 0.6920589804649353
+    },
+    "noise_alpha.f32": {
+      "path": "noise_alpha.f32",
+      "dtype": "<f4",
+      "shape": [
+        7,
+        4
+      ],
+      "nbytes": 112,
+      "sha256": "2d4733fe375702cd3fe05487f6f9850bc35f6d36ef76af7fe86b61e9f11e3a3a",
+      "min": 0.00015873015217948705,
+      "max": 0.00025201612152159214,
+      "mean": 0.00020128472533542663
+    },
+    "noise_beta.f32": {
+      "path": "noise_beta.f32",
+      "dtype": "<f4",
+      "shape": [
+        7,
+        4
+      ],
+      "nbytes": 112,
+      "sha256": "30a8e41f1ddef617f8e7678fe150242a2bd8c780a778d2d87571d54ca92c0f3f",
+      "min": 1.7715419744490646e-06,
+      "max": 3.150201564494637e-06,
+      "mean": 2.3758893803460523e-06
+    },
+    "cfa.u32": {
+      "path": "cfa.u32",
+      "dtype": "<u4",
+      "shape": [
+        4
+      ],
+      "nbytes": 16,
+      "sha256": "f75a605a1fcbaea023eb618377547dbff016670bd1b0aeafce56232d837e0d71",
+      "min": 0,
+      "max": 2
+    },
+    "flow_model.f32": {
+      "path": "flow_model.f32",
+      "dtype": "<f4",
+      "shape": [
+        7,
+        3,
+        2
+      ],
+      "nbytes": 168,
+      "sha256": "c39f89bc59504b35a947c485f2fe089558035f53eb21356f18027c395bf9ce53",
+      "min": -1.2774336338043213,
+      "max": 1.147932529449463,
+      "mean": 0.04498399421572685
+    },
+    "frame_inputs.f32": {
+      "path": "frame_inputs.f32",
+      "dtype": "<f4",
+      "shape": [
+        6,
+        17,
+        32,
+        32
+      ],
+      "nbytes": 417792,
+      "sha256": "a148f36584c66ef7d1166836b8c7332ccacd1fa0751a54015df15bba32e8925e",
+      "min": -66.31865692138672,
+      "max": 82.19234466552734,
+      "mean": 0.3605872392654419
+    },
+    "confidence_fp32.f32": {
+      "path": "confidence_fp32.f32",
+      "dtype": "<f4",
+      "shape": [
+        7,
+        3,
+        32,
+        32
+      ],
+      "nbytes": 86016,
+      "sha256": "636ecbccbfa7072c82e487a050c05dceb86ee66b1e733aab0db3652799e0704b",
+      "min": 4.5365201991866155e-17,
+      "max": 1.0,
+      "mean": 0.7810394763946533
+    },
+    "offset_fp32.f32": {
+      "path": "offset_fp32.f32",
+      "dtype": "<f4",
+      "shape": [
+        7,
+        2,
+        32,
+        32
+      ],
+      "nbytes": 57344,
+      "sha256": "5de0e8be95ac06ce9c0b04746f471f041edeaee4b4af3cbff258b5b9110eddf4",
+      "min": -0.5,
+      "max": 0.4999999403953552,
+      "mean": -0.004882519133388996
+    },
+    "confidence_fp16.f32": {
+      "path": "confidence_fp16.f32",
+      "dtype": "<f4",
+      "shape": [
+        7,
+        3,
+        32,
+        32
+      ],
+      "nbytes": 86016,
+      "sha256": "1b6a8e559b9501fa08705fd8de7bdde5a6d0e04af0053bf4217928e3f548f92a",
+      "min": 4.567411424598531e-17,
+      "max": 1.0,
+      "mean": 0.780994713306427
+    },
+    "offset_fp16.f32": {
+      "path": "offset_fp16.f32",
+      "dtype": "<f4",
+      "shape": [
+        7,
+        2,
+        32,
+        32
+      ],
+      "nbytes": 57344,
+      "sha256": "76bdeba51371802b975d78d41845ff1ce6db529fc3780ec0fe2599e14f8ad893",
+      "min": -0.5,
+      "max": 0.4999999701976776,
+      "mean": -0.004878543317317963
+    },
+    "W.f32": {
+      "path": "W.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "8c06e195d32cd296785d3ab3e52da6366cd272844bc47ce5cf75e3ea59bda9b0",
+      "min": 0.0,
+      "max": 2.328444719314575,
+      "mean": 0.4400905668735504
+    },
+    "S.f32": {
+      "path": "S.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "91c473dc08e139219c2bdb6b1b21ecab3dacb5977876cbba139d047db999d81c",
+      "min": -0.002456331392750144,
+      "max": 2.2126832008361816,
+      "mean": 0.13456036150455475
+    },
+    "MX.f32": {
+      "path": "MX.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "99520a9331ccd8c7cb6dbbe7be9e1bee25cdc839b6ff2fd5ec90f1a8ff32adcc",
+      "min": -0.699249804019928,
+      "max": 0.5925354361534119,
+      "mean": 0.00030685088131576777
+    },
+    "MY.f32": {
+      "path": "MY.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "b6327f1c8ec8af3e74d0e7eb5cdda7428d7adf0669ebc722d26bd76041a82401",
+      "min": -0.7091399431228638,
+      "max": 0.682233452796936,
+      "mean": -0.0003018238057848066
+    },
+    "C.f32": {
+      "path": "C.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "49bc995f12221b8f432ea7923284fa5ae51248785adafe2d534f4f168d5645f5",
+      "min": 0.0,
+      "max": 2.2126832008361816,
+      "mean": 0.029454292729496956
+    },
+    "physical.f32": {
+      "path": "physical.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "56428651b1816be6fa69fb09a7a4efaf95a0f4b3914930075f0e5bdfe0e01385",
+      "min": -0.002538329688832164,
+      "max": 1.0170140266418457,
+      "mean": 0.3143335282802582
+    },
+    "statistics.f32": {
+      "path": "statistics.f32",
+      "dtype": "<f4",
+      "shape": [
+        18,
+        128,
+        128
+      ],
+      "nbytes": 1179648,
+      "sha256": "c5d90e9509f7cea1429db4210d3bd95ad43159d74966b9c37823583797af7551",
+      "min": -2.4324564933776855,
+      "max": 2.5311591625213623,
+      "mean": 0.07733090221881866
+    },
+    "auxiliary.f32": {
+      "path": "auxiliary.f32",
+      "dtype": "<f4",
+      "shape": [
+        24,
+        32,
+        32
+      ],
+      "nbytes": 98304,
+      "sha256": "4994f5ca929741b4f9d7e185a5f1b74545e6ffd681b9b9ac3b0f973270ccae6b",
+      "min": -2.730482339859009,
+      "max": 6.959885120391846,
+      "mean": 1.0212740898132324
+    },
+    "base.f32": {
+      "path": "base.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        32,
+        32
+      ],
+      "nbytes": 12288,
+      "sha256": "6f30ebc38b972cd20481374b76946e02a1b8a8b3e5d272a52fe9eba990b6fcb9",
+      "min": 6.354945071507245e-06,
+      "max": 1.000009298324585,
+      "mean": 0.31446030735969543
+    },
+    "amplitude.f32": {
+      "path": "amplitude.f32",
+      "dtype": "<f4",
+      "shape": [
+        1,
+        32,
+        32
+      ],
+      "nbytes": 4096,
+      "sha256": "115d795322878363e1c1469e8663487498fd5b5080dbf273b7234778376331a1",
+      "min": 0.0032031978480517864,
+      "max": 1.028542399406433,
+      "mean": 0.32141077518463135
+    },
+    "sigma.f32": {
+      "path": "sigma.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        32,
+        32
+      ],
+      "nbytes": 12288,
+      "sha256": "640fd0f382445b035de67c922774b02f3d2266be24467d3d5dc3bf41d7e88dd4",
+      "min": 0.0013852568808943033,
+      "max": 0.01591050997376442,
+      "mean": 0.007354772184044123
+    },
+    "sigma_read.f32": {
+      "path": "sigma_read.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        1,
+        1
+      ],
+      "nbytes": 12,
+      "sha256": "18fb7ba157454251e85303a1c93fbeb36c3358584519c2a75aaa28672b6a857b",
+      "min": 0.001378662884235382,
+      "max": 0.0017610113136470318,
+      "mean": 0.0015841424465179443
+    },
+    "uncensored_cell.u8": {
+      "path": "uncensored_cell.u8",
+      "dtype": "u1",
+      "shape": [
+        3,
+        32,
+        32
+      ],
+      "nbytes": 3072,
+      "sha256": "18ac375b44597fbf91ac81d789854dc0f55f05e55327b3b42650067a1b86d296",
+      "min": 0,
+      "max": 1
+    },
+    "residual_fp32.f32": {
+      "path": "residual_fp32.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "9b053e123cad3f64df7138a10536e1b37903846c0e7b4abbf2c710005011cf8e",
+      "min": -3.116340160369873,
+      "max": 2.247342586517334,
+      "mean": -0.07457394897937775
+    },
+    "residual_fp16.f32": {
+      "path": "residual_fp16.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "0ac9e99db99ab6f63bc7d2bd49c6feda4d52b0bcbc7720516da53282d53094a1",
+      "min": -3.1171875,
+      "max": 2.24609375,
+      "mean": -0.07453874498605728
+    },
+    "out_fp32.f32": {
+      "path": "out_fp32.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "cf298a1a1567461a32dd328788d9002d820e57c0b8cdbeaa8a491655fbab8b38",
+      "min": -0.007041598204523325,
+      "max": 1.7177284955978394,
+      "mean": 0.30363738536834717
+    },
+    "out_fp16.f32": {
+      "path": "out_fp16.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "a848772c19b15f50be06898959234ce73e3e02cdb702d43a1e19af4335f727f9",
+      "min": -0.00704159727320075,
+      "max": 1.7181024551391602,
+      "mean": 0.30364343523979187
+    },
+    "out_tiled_fp16.f32": {
+      "path": "out_tiled_fp16.f32",
+      "dtype": "<f4",
+      "shape": [
+        3,
+        128,
+        128
+      ],
+      "nbytes": 196608,
+      "sha256": "a6c140dcb0e3e367a947d7a5f27e91e7eeea582a316f696fc59761558412b011",
+      "min": -0.007041597738862038,
+      "max": 1.7181024551391602,
+      "mean": 0.30364343523979187
+    }
+  },
+  "diagnostics": {
+    "kind_pixel_counts": {
+      "0": 26469,
+      "1": 1875,
+      "2": 256,
+      "3": 36,
+      "7": 36
+    },
+    "negative_valid_raw_pixels": 524,
+    "unpaired_support_cells": 13,
+    "censor_decay_affected_2x_sites": 942,
+    "censor_decay_w_max_diff": 1.1750059127807617,
+    "c_nonzero_2x_sites": 4586,
+    "uncensored_cell_true": 2557,
+    "uncensored_cell_false": 515,
+    "apply_residual_lower_clamped_sites": 377,
+    "apply_residual_upper_clamped_sites": 400,
+    "confidence_fp32_range": [
+      4.5365201991866155e-17,
+      0.9984886646270752
+    ],
+    "offset_fp32_range": [
+      -0.5,
+      0.4999999403953552
+    ],
+    "fp16_vs_fp32": {
+      "confidence": {
+        "max_abs": 0.001568138599395752,
+        "rms": 0.00019133728346787393
+      },
+      "offset": {
+        "max_abs": 0.0069658998399972916,
+        "rms": 0.00022516991884913296
+      },
+      "residual": {
+        "max_abs": 0.0034325122833251953,
+        "rms": 0.0002958482946269214
+      },
+      "out_untiled": {
+        "max_abs": 0.0009216070175170898,
+        "rms": 7.029993867035955e-05
+      },
+      "out_tiled_vs_untiled_fp16": {
+        "max_abs": 2.384185791015625e-07,
+        "rms": 1.6180671025267657e-08
+      },
+      "out_pure_fp16_vs_autocast_fp16": {
+        "max_abs": 0.0007453858852386475,
+        "rms": 5.536220851354301e-05
+      },
+      "out_tiled_pure_fp16_vs_tiled_autocast": {
+        "max_abs": 0.0007453858852386475,
+        "rms": 5.536200842470862e-05
+      }
+    }
+  }
+}
