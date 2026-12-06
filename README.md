@@ -20,11 +20,20 @@
 
 ## 实拍对比图
 
-左上是 N7 V5，右上是 K7 Stormer，左下是 Lucky Image，右下是在同一张 Lucky Image 上做降噪和锐化。两张局部可点开看原像素。[完整图库](comparisons/README.md)包含四景全图、23 个固定局部、选帧与后处理细节。
+左上是 N7 V5，右上是 K7 Stormer，左下是 Lucky Image，右下是在同一张 Lucky Image 上做降噪和锐化。点击局部可查看原像素。[完整图库](comparisons/README.md)包含四景全图、23 个固定局部、夜景车辆的 +2 EV 版本、选帧与后处理细节。
 
 | 夜景暗窗 | 日景百叶窗 |
 |---|---|
 | [![夜景暗窗四方法对比](comparisons/night/dark-window.png)](comparisons/night/dark-window.png) | [![日景百叶窗四方法对比](comparisons/scene-2/roi-01.png)](comparisons/scene-2/roi-01.png) |
+
+
+| 夜景车辆与遮布 · +2 EV | 日景 1 亮部树叶 · ROI 02 |
+|---|---|
+| [![夜景车辆统一 +2 EV](comparisons/night/scooters-plus2ev.png)](comparisons/night/scooters-plus2ev.png) | [![日景 1 亮部树叶四方法对比](comparisons/scene-1/roi-02.png)](comparisons/scene-1/roi-02.png) |
+
+| 日景 1 暗部树叶 · ROI 03 · +2 EV | 日景 3 卡车与围栏 · ROI 04 |
+|---|---|
+| [![日景 1 暗部树叶统一 +2 EV](comparisons/scene-1/roi-03.png)](comparisons/scene-1/roi-03.png) | [![日景 3 卡车与围栏四方法对比](comparisons/scene-3/roi-04.png)](comparisons/scene-3/roi-04.png) |
 
 ## 设计沿革和证据
 
